@@ -1,4 +1,5 @@
 import { SignInForm, signInSchema } from "@/schema/signInSchema";
+import { supabase } from "@/utils/supabase";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Controller, useForm } from "react-hook-form";
 import {
@@ -24,8 +25,24 @@ export default function signIn() {
         mode: "onChange",
     });
 
-    const onSubmit = () => {
-        Alert.alert("Welcome back!");
+    let emailValue = "";
+    let passwordValue = "";
+
+    const onSubmit = async () => {
+        // Alert.alert("Welcome back!");
+        try {
+            const { error: signInError } =
+                await supabase.auth.signInWithPassword({
+                    email: emailValue,
+                    password: passwordValue,
+                });
+            if (signInError) {
+                Alert.alert(signInError.message);
+                return;
+            }
+        } catch {
+            Alert.alert("Unable to sign in right now");
+        }
     };
 
     return (
@@ -34,10 +51,10 @@ export default function signIn() {
             <Controller
                 control={control}
                 name="email"
-                render={({ field: { onChange, value } }) => (
+                render={({ field: { value } }) => (
                     <TextInput
                         value={value}
-                        onChangeText={onChange}
+                        onChangeText={(value) => (emailValue = value)}
                         placeholder="your@email.com"
                         style={styles.field}
                     />
@@ -50,11 +67,11 @@ export default function signIn() {
             <Controller
                 control={control}
                 name="password"
-                render={({ field: { onChange, value } }) => (
+                render={({ field: { value } }) => (
                     <TextInput
                         secureTextEntry={true}
                         value={value}
-                        onChangeText={onChange}
+                        onChangeText={(value) => (passwordValue = value)}
                         placeholder="Passw0rd"
                         style={styles.field}
                     />
