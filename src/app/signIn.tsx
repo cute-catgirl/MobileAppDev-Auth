@@ -25,16 +25,13 @@ export default function signIn() {
         mode: "onChange",
     });
 
-    let emailValue = "";
-    let passwordValue = "";
-
-    const onSubmit = async () => {
+    const onSubmit = async (data: SignInForm) => {
         // Alert.alert("Welcome back!");
         try {
             const { error: signInError } =
                 await supabase.auth.signInWithPassword({
-                    email: emailValue,
-                    password: passwordValue,
+                    email: data.email,
+                    password: data.password,
                 });
             if (signInError) {
                 Alert.alert(signInError.message);
@@ -51,10 +48,10 @@ export default function signIn() {
             <Controller
                 control={control}
                 name="email"
-                render={({ field: { value } }) => (
+                render={({ field: { onChange, value } }) => (
                     <TextInput
                         value={value}
-                        onChangeText={(value) => (emailValue = value)}
+                        onChangeText={onChange}
                         placeholder="your@email.com"
                         style={styles.field}
                     />
@@ -67,11 +64,11 @@ export default function signIn() {
             <Controller
                 control={control}
                 name="password"
-                render={({ field: { value } }) => (
+                render={({ field: { onChange, value } }) => (
                     <TextInput
                         secureTextEntry={true}
                         value={value}
-                        onChangeText={(value) => (passwordValue = value)}
+                        onChangeText={onChange}
                         placeholder="Passw0rd"
                         style={styles.field}
                     />

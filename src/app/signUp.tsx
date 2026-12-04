@@ -1,4 +1,5 @@
 import { SignUpForm, signUpSchema } from "@/schema/signUpSchema";
+import { supabase } from "@/utils/supabase";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Controller, useForm } from "react-hook-form";
 import {
@@ -18,8 +19,6 @@ export default function SignUp() {
     } = useForm<SignUpForm>({
         resolver: zodResolver(signUpSchema),
         defaultValues: {
-            firstName: "",
-            lastName: "",
             email: "",
             password: "",
             confirmPassword: "",
@@ -27,11 +26,28 @@ export default function SignUp() {
         mode: "onChange",
     });
 
-    const onSubmit = (data: SignUpForm) => {
-        Alert.alert(
-            "You have signed up successfully",
-            JSON.stringify(data, null, 2),
-        );
+    const onSubmit = async (data: SignUpForm) => {
+        const showError = (message: string, error: string) => {
+            Alert.alert(message, error);
+        };
+
+        if (data.password != data.confirmPassword) {
+            showError("Passwords do not match", "");
+            return;
+        }
+
+        try {
+            const { data: SignUpData, error: signUpError } =
+                await supabase.auth.signUp({
+                    email: data.email,
+                    password: data.password,
+                });
+            if (signUpError) {
+                showError("Could not sign up.", signUpError.message);
+            }
+        } catch {
+            Alert.alert("Unable to sign up right now");
+        }
     };
 
     return (
