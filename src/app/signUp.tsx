@@ -138,9 +138,7 @@ export default function SignUp() {
                 </Text>
             )}
             <Pressable
-                onPress={() => {
-                    handleSubmit(onSubmit);
-                }}
+                onPress={() => void handleSubmit(onSubmit)()}
                 style={({ pressed }) => [
                     styles.button,
                     pressed && styles.buttonPressed,
