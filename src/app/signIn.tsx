@@ -1,5 +1,5 @@
 import { SignInForm, signInSchema } from "@/schema/signInSchema";
-import { supabase } from "@/utils/supabase";
+import { supabase } from "@/lib/supabase";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Controller, useForm } from "react-hook-form";
 import {
