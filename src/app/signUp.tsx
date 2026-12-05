@@ -1,7 +1,7 @@
 import { SignUpForm, signUpSchema } from "@/schema/signUpSchema";
 import { supabase } from "@/utils/supabase";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useRouter } from "expo-router";
+import { Link, useRouter } from "expo-router";
 import { Controller, useForm } from "react-hook-form";
 import {
     Alert,
@@ -39,11 +39,10 @@ export default function SignUp() {
         }
 
         try {
-            const { error: signUpError } =
-                await supabase.auth.signUp({
-                    email: data.email,
-                    password: data.password,
-                });
+            const { error: signUpError } = await supabase.auth.signUp({
+                email: data.email,
+                password: data.password,
+            });
             if (signUpError) {
                 showError("Could not sign up.", signUpError.message);
                 return;
@@ -151,6 +150,9 @@ export default function SignUp() {
             >
                 <Text style={styles.buttonText}>Sign up</Text>
             </Pressable>
+            <Link href="/signIn" style={styles.link} replace>
+                Already have an account? Sign in
+            </Link>
         </View>
     );
 }
@@ -194,5 +196,10 @@ const styles = StyleSheet.create({
     },
     error: {
         color: "red",
+    },
+    link: {
+        color: "blue",
+        fontSize: 16,
+        paddingTop: 8,
     },
 });

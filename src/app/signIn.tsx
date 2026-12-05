@@ -1,7 +1,7 @@
 import { SignInForm, signInSchema } from "@/schema/signInSchema";
 import { supabase } from "@/utils/supabase";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useRouter } from "expo-router";
+import { Link, useRouter } from "expo-router";
 import { Controller, useForm } from "react-hook-form";
 import {
     Alert,
@@ -47,6 +47,7 @@ export default function signIn() {
 
     return (
         <View style={styles.container}>
+            <Text style={styles.title}>Sign in</Text>
             <Text style={styles.label}>Email address</Text>
             <Controller
                 control={control}
@@ -89,6 +90,9 @@ export default function signIn() {
             >
                 <Text style={styles.buttonText}>Sign in</Text>
             </Pressable>
+            <Link href="/signUp" style={styles.link} replace>
+                Don't have an account? Sign up
+            </Link>
         </View>
     );
 }
@@ -99,6 +103,10 @@ const styles = StyleSheet.create({
         alignItems: "center",
         justifyContent: "center",
         marginHorizontal: "15%",
+    },
+    title: {
+        fontSize: 24,
+        fontWeight: "bold",
     },
     label: {
         alignSelf: "flex-start",
@@ -128,5 +136,10 @@ const styles = StyleSheet.create({
     },
     error: {
         color: "red",
+    },
+    link: {
+        color: "blue",
+        fontSize: 16,
+        paddingTop: 8,
     },
 });

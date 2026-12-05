@@ -1,9 +1,11 @@
+import { useAuth } from "@/context/AuthContext";
 import { supabase } from "@/utils/supabase";
 import { useRouter } from "expo-router";
 import { Alert, Pressable, StyleSheet, Text, View } from "react-native";
 
 export default function Home() {
     const router = useRouter();
+    const { user } = useAuth();
 
     const onSignOut = async () => {
         try {
@@ -21,17 +23,9 @@ export default function Home() {
 
     return (
         <View style={styles.container}>
-            <Text>Home Page</Text>
+            <Text style={styles.signedInText}>Signed in with email:</Text>
+            <Text style={styles.signedInText}>{user?.email}</Text>
             <View style={styles.buttonContainer}>
-                <Pressable
-                    onPress={() => router.replace("/")}
-                    style={({ pressed }) => [
-                        styles.button,
-                        pressed && styles.buttonPressed,
-                    ]}
-                >
-                    <Text style={styles.buttonText}>Back to Index</Text>
-                </Pressable>
                 <Pressable
                     onPress={() => void onSignOut()}
                     style={({ pressed }) => [
@@ -71,5 +65,8 @@ const styles = StyleSheet.create({
     buttonText: {
         color: "white",
         fontWeight: "bold",
+    },
+    signedInText: {
+        fontSize: 16,
     },
 });
