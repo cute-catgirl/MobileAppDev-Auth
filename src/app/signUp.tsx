@@ -1,7 +1,7 @@
 import { SignUpForm, signUpSchema } from "@/schema/signUpSchema";
 import { supabase } from "@/utils/supabase";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Redirect } from "expo-router";
+import { useRouter } from "expo-router";
 import { Controller, useForm } from "react-hook-form";
 import {
     Alert,
@@ -13,6 +13,7 @@ import {
 } from "react-native";
 
 export default function SignUp() {
+    const router = useRouter();
     const {
         control,
         handleSubmit,
@@ -38,17 +39,17 @@ export default function SignUp() {
         }
 
         try {
-            const { data: SignUpData, error: signUpError } =
+            const { error: signUpError } =
                 await supabase.auth.signUp({
                     email: data.email,
                     password: data.password,
                 });
             if (signUpError) {
                 showError("Could not sign up.", signUpError.message);
-            } 
-            // else {
-            //     return <Redirect href="/home" />;
-            // }
+                return;
+            }
+
+            router.replace("/home");
         } catch {
             Alert.alert("Unable to sign up right now");
         }

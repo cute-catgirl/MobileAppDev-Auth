@@ -1,7 +1,7 @@
 import { SignInForm, signInSchema } from "@/schema/signInSchema";
 import { supabase } from "@/utils/supabase";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Redirect } from "expo-router";
+import { useRouter } from "expo-router";
 import { Controller, useForm } from "react-hook-form";
 import {
     Alert,
@@ -13,6 +13,7 @@ import {
 } from "react-native";
 
 export default function signIn() {
+    const router = useRouter();
     const {
         control,
         handleSubmit,
@@ -27,7 +28,6 @@ export default function signIn() {
     });
 
     const onSubmit = async (data: SignInForm) => {
-        // Alert.alert("Welcome back!");
         try {
             const { error: signInError } =
                 await supabase.auth.signInWithPassword({
@@ -37,10 +37,9 @@ export default function signIn() {
             if (signInError) {
                 Alert.alert(signInError.message);
                 return;
-            } 
-            // else {
-            //     return <Redirect href="/home" />;
-            // }
+            }
+
+            router.replace("/home");
         } catch {
             Alert.alert("Unable to sign in right now");
         }
