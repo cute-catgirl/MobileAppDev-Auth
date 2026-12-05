@@ -1,8 +1,23 @@
+import { supabase } from "@/utils/supabase";
 import { useRouter } from "expo-router";
-import { Pressable, StyleSheet, Text, View } from "react-native";
+import { Alert, Pressable, StyleSheet, Text, View } from "react-native";
 
 export default function Home() {
     const router = useRouter();
+
+    const onSignOut = async () => {
+        try {
+            const { error: signOutError } = await supabase.auth.signOut();
+            if (signOutError) {
+                Alert.alert(signOutError.message);
+                return;
+            }
+
+            router.replace("/");
+        } catch {
+            Alert.alert("Unable to sign out right now");
+        }
+    };
 
     return (
         <View style={styles.container}>
@@ -16,6 +31,15 @@ export default function Home() {
                     ]}
                 >
                     <Text style={styles.buttonText}>Back to Index</Text>
+                </Pressable>
+                <Pressable
+                    onPress={() => void onSignOut()}
+                    style={({ pressed }) => [
+                        styles.button,
+                        pressed && styles.buttonPressed,
+                    ]}
+                >
+                    <Text style={styles.buttonText}>Sign out</Text>
                 </Pressable>
             </View>
         </View>
