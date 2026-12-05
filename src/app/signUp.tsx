@@ -1,6 +1,7 @@
 import { SignUpForm, signUpSchema } from "@/schema/signUpSchema";
 import { supabase } from "@/utils/supabase";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { Redirect } from "expo-router";
 import { Controller, useForm } from "react-hook-form";
 import {
     Alert,
@@ -44,7 +45,10 @@ export default function SignUp() {
                 });
             if (signUpError) {
                 showError("Could not sign up.", signUpError.message);
-            }
+            } 
+            // else {
+            //     return <Redirect href="/home" />;
+            // }
         } catch {
             Alert.alert("Unable to sign up right now");
         }

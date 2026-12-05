@@ -1,6 +1,7 @@
 import { SignInForm, signInSchema } from "@/schema/signInSchema";
 import { supabase } from "@/utils/supabase";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { Redirect } from "expo-router";
 import { Controller, useForm } from "react-hook-form";
 import {
     Alert,
@@ -36,7 +37,10 @@ export default function signIn() {
             if (signInError) {
                 Alert.alert(signInError.message);
                 return;
-            }
+            } 
+            // else {
+            //     return <Redirect href="/home" />;
+            // }
         } catch {
             Alert.alert("Unable to sign in right now");
         }
